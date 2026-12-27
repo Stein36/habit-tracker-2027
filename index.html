@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a09">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Habit 2027">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Habit 2027</title>
+<style>
+:root{--bg:#070a09;--panel:#101513;--panel2:#151c19;--mint:#3DF5B0;--muted:#91a49b;--line:#26342e;--white:#f2faf6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);font-variant-numeric:tabular-nums}
+main{max-width:760px;margin:0 auto;padding:18px 0 34px;display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px}
+.topline{display:flex;align-items:center;justify-content:space-between;color:var(--mint);font-size:13px;font-weight:650;letter-spacing:.04em}
+.undo{border:1px solid var(--line);background:var(--panel2);color:var(--mint);border-radius:14px;padding:9px 13px;font-size:19px}
+.streak{display:flex;align-items:baseline;gap:12px;margin-top:8px;color:var(--mint);font-weight:800;flex-wrap:wrap}
+.streak strong{font-size:clamp(42px,9vw,66px);line-height:1}.streak span{font-size:clamp(19px,4vw,27px)}
+.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.section-title{font-size:17px;font-weight:750;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:minmax(125px,.8fr) minmax(0,1.4fr);gap:12px}
+.counter{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:290px}
+.jar{width:min(100%,150px);height:150px;border:4px solid var(--mint);border-radius:25px 25px 32px 32px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:10px auto 8px}
+.jar:before{content:"";position:absolute;top:0;left:-4px;right:-4px;height:20px;border:4px solid var(--mint);border-radius:50%;background:var(--panel)}
+.fill{position:absolute;bottom:0;left:0;right:0;background:var(--mint);opacity:.9;transition:height .25s}
+.jar b{position:relative;color:#06100b;font-size:38px;font-weight:900}
+.small{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;align-items:center;justify-content:center}
+.round{width:42px;height:42px;border-radius:50%;border:0;background:var(--mint);color:#06100b;font-size:26px;font-weight:800}
+.round.minus{background:var(--panel2);border:1px solid var(--line);color:var(--mint)}
+.habits{display:grid;gap:8px}
+.habit{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--white);border-radius:17px;padding:12px;min-height:65px}
+.habit.done{background:var(--mint);color:#06100b;border-color:var(--mint)}
+.hicon{font-size:24px;width:30px;text-align:center}.htext{font-weight:750;font-size:14px;flex:1}.htext small{display:block;font-weight:500;font-size:11px;opacity:.72;margin-top:3px}
+.ring{width:27px;height:27px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.done .ring{background:#06100b;color:var(--mint);border-color:#06100b}
+.buddy-card{padding:18px}
+.buddy-main{display:grid;grid-template-columns: minmax(115px,.85fr) minmax(0,1.3fr);gap:15px;align-items:center}
+.squirrel{width:100%;aspect-ratio:1;border:3px solid var(--mint);border-radius:50%;display:grid;place-items:center;background:#0b100d;font-size:clamp(65px,16vw,112px);position:relative}
+.squirrel .moodmark{position:absolute;right:8px;top:7px;font-size:24px}
+.buddy-label{color:var(--muted);font-size:13px}.buddy-state{font-size:clamp(26px,6vw,42px);font-weight:900;color:var(--mint);line-height:1.05;margin:5px 0 12px}
+.bar{height:13px;background:#26342e;border-radius:20px;overflow:hidden;border:1px solid #34463d}.bar span{height:100%;display:block;background:var(--mint);width:60%;transition:width .25s}
+.energy{font-size:13px;color:var(--muted);margin-top:7px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0 13px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.day{font-size:11px;color:var(--muted)}.day b{display:grid;place-items:center;width:34px;height:34px;margin:7px auto 0;border:1.5px solid var(--line);border-radius:50%;font-size:13px;color:var(--white)}
+.day.today b{border:2px solid var(--mint)}.day.full b{background:var(--mint);border-color:var(--mint);color:#06100b}.day.partial b{border-color:var(--mint);color:var(--mint)}
+.footer{color:var(--muted);font-size:11px;text-align:center}
+@media(min-width:620px){main{padding-top:28px}.card{padding:22px}.counter{min-height:320px}.jar{width:170px;height:170px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.counter{min-height:230px}.jar{height:120px;width:120px}.buddy-main{grid-template-columns:110px 1fr}}
+</style>
+</head>
+<body>
+<main>
+<section class="card">
+ <div class="topline"><span id="eyebrow">SERIE 2027</span><button class="undo" id="undo" aria-label="Letzte Eingabe rückgängig machen">↶</button></div>
+ <div class="streak"><strong id="streakDays">0 Tage</strong><span id="streakWeeks">0 Wochen</span></div>
+ <div class="sub" id="dateLine">Dein Jahr beginnt am 1. Januar 2027</div>
+</section>
+<section class="grid">
+ <div class="card counter">
+  <div><h2 class="section-title">Süßigkeiten</h2><div class="jar"><div class="fill" id="jarFill"></div><b id="candyCount">0</b></div><div class="small">heute gegessen</div></div>
+  <div class="actions"><button class="round minus" id="candyMinus" aria-label="Süßigkeit abziehen">−</button><button class="round" id="candyPlus" aria-label="Süßigkeit hinzufügen">+</button></div>
+ </div>
+ <div class="card">
+  <h2 class="section-title">Deine Gewohnheiten</h2>
+  <div class="habits" id="habits"></div>
+ </div>
+</section>
+<section class="card buddy-card">
+ <div class="buddy-main">
+  <div class="squirrel" id="squirrel"><span id="squirrelFace">🐿️</span><span class="moodmark" id="moodmark">✦</span></div>
+  <div><div class="buddy-label">Dein Buddy ist</div><div class="buddy-state" id="buddyState">Gut drauf</div><div class="bar"><span id="energyFill"></span></div><div class="energy" id="energyText">Energie 60 %</div><div class="small" id="buddyHint">Weiter so – dein Buddy freut sich!</div></div>
+ </div>
+ <hr><div class="week" id="week"></div>
+</section>
+<div class="footer">Deine Daten werden lokal auf diesem Gerät gespeichert.</div>
+</main>
+<script>
+const KEY='habit2027-v1';
+const habits=[{id:'strength',name:'Krafttraining zuhause',days:[1,4],icon:'🏋️',when:'Montag & Donnerstag'},{id:'intervals',name:'Intervalle laufen',days:[2],icon:'🏃',when:'Dienstag'},{id:'pushups',name:'Liegestütze',days:[0,1,2,3,4,5,6],icon:'💪',when:'Tagesziel: Datumstag im Jahr'}];
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const today=()=>iso(new Date());
+let db=JSON.parse(localStorage.getItem(KEY)||'{}');db.days=db.days||{};db.undo=db.undo||[];
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function dayData(k=today()){return db.days[k]||(db.days[k]={candy:0,pushups:0,done:{},energy:null})}
+function log(){db.undo.push(JSON.stringify(db.days));if(db.undo.length>40)db.undo.shift()}
+function dateObj(k){return new Date(k+'T12:00:00')}
+function dayOfYear(d){return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/86400000)+1}
+function targetFor(h,d){return h.id==='pushups'?dayOfYear(d):1}
+function isFull(k){const d=dayData(k),dt=dateObj(k),due=habits.filter(h=>h.days.includes(dt.getDay()));return due.length>0&&due.every(h=>h.id==='pushups'?(d.pushups||0)>=targetFor(h,dt):!!d.done[h.id])}
+function completedCount(k){const d=dayData(k),dt=dateObj(k),due=habits.filter(h=>h.days.includes(dt.getDay()));return due.filter(h=>h.id==='pushups'?(d.pushups||0)>=targetFor(h,dt):!!d.done[h.id]).length}
+function streak(){let d=dateObj(today()),n=0;while(true){const k=iso(d);if(!isFull(k))break;n++;d.setDate(d.getDate()-1)}return n}
+function calcEnergy(k){
+ let e=60;const start=new Date('2027-01-01T12:00:00'),end=dateObj(k);
+ if(end<start)return 60;
+ for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+  const key=iso(d);if(key>today())break;
+  const due=habits.filter(h=>h.days.includes(d.getDay()));if(!due.length)continue;
+  const n=due.filter(h=>h.id==='pushups'?(dayData(key).pushups||0)>=targetFor(h,d):!!dayData(key).done[h.id]).length;
+  if(n===due.length)e=Math.min(100,e+15);else if(n>due.length/2){}else e=Math.max(0,e-30);
+ }
+ return e;
+}
+function buddy(k){
+ const d=dayData(k),energy=calcEnergy(k),c=d.candy;
+ if(c>10)return {state:'Krank',face:'🤒',mark:'🩹',hint:'Dein Buddy braucht heute eine Pause.'};
+ if(c===10)return {state:'Wütend',face:'😠',mark:'💢',hint:'Dein Buddy ist verärgert.'};
+ if(c>=5)return {state:'Schlapp',face:'😴',mark:'💧',hint:'Dein Buddy ist müde. Morgen ist ein neuer Tag.'};
+ if(energy>=90)return {state:'Topfit',face:'🐿️',mark:'✦',hint:'Strahlend! Dein Buddy ist voller Energie.'};
+ if(energy>=55)return {state:'Gut drauf',face:'🐿️',mark:'♡',hint:'Weiter so – dein Buddy freut sich!'};
+ if(energy>=25)return {state:'Schlapp',face:'😴',mark:'💧',hint:'Dein Buddy braucht neue Energie.'};
+ return {state:'Krank',face:'🤒',mark:'🩹',hint:'Dein Buddy braucht dringend Erholung.'};
+}
+function render(){
+ const k=today(),d=dayData(k),dt=dateObj(k),n=dayOfYear(dt);
+ document.getElementById('eyebrow').textContent=dt.getFullYear()<2027?`SERIE · NOCH ${Math.ceil((new Date('2027-01-01')-new Date(k))/86400000)} TAGE BIS 2027`:`SERIE 2027 · TAG ${n} VON 365`;
+ document.getElementById('streakDays').textContent=streak()+' Tage';
+ document.getElementById('streakWeeks').textContent=Math.floor(streak()/7)+' Wochen';
+ document.getElementById('dateLine').textContent=dt.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('candyCount').textContent=d.candy;
+ document.getElementById('jarFill').style.height=Math.min(100,d.candy*10)+'%';
+ const wrap=document.getElementById('habits');wrap.innerHTML='';
+ habits.forEach(h=>{
+  if(!h.days.includes(dt.getDay()))return;
+  const target=targetFor(h,dt),done=h.id==='pushups'?(d.pushups||0)>=target:!!d.done[h.id];
+  const el=document.createElement('div');el.className='habit'+(done?' done':'');
+  if(h.id==='pushups'){
+   el.innerHTML=`<span class="hicon">${h.icon}</span><span class="htext">${h.name}<small>${d.pushups||0} / ${target} Wiederholungen</small></span><button class="round minus" aria-label="Liegestütz abziehen" style="width:32px;height:32px;font-size:19px">−</button><button class="round" aria-label="Liegestütz hinzufügen" style="width:32px;height:32px;font-size:19px">+</button>`;
+   const [minus,plus]=el.querySelectorAll('button');
+   minus.onclick=()=>{log();d.pushups=Math.max(0,(d.pushups||0)-1);save();render()};
+   plus.onclick=()=>{log();d.pushups=Math.min(target,(d.pushups||0)+1);save();render()};
+  }else{
+   el.innerHTML=`<span class="hicon">${h.icon}</span><span class="htext">${h.name}<small>${h.when}</small></span><span class="ring">${done?'✓':''}</span>`;
+   el.onclick=()=>{log();d.done[h.id]=!done;save();render()};
+  }
+  wrap.appendChild(el);
+ });
+ const b=buddy(k);document.getElementById('squirrelFace').textContent=b.face;document.getElementById('moodmark').textContent=b.mark;
+ document.getElementById('buddyState').textContent=b.state;const e=calcEnergy(k);
+ document.getElementById('energyFill').style.width=e+'%';document.getElementById('energyText').textContent='Energie '+e+' %';document.getElementById('buddyHint').textContent=b.hint;
+ const w=document.getElementById('week');w.innerHTML='';
+ const monday=new Date(dt);monday.setDate(dt.getDate()-((dt.getDay()+6)%7));
+ ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach((label,i)=>{
+  const x=new Date(monday);x.setDate(monday.getDate()+i);const key=iso(x),todayFlag=key===k,full=isFull(key),count=completedCount(key);
+  const due=habits.filter(h=>h.days.includes(x.getDay())).length;
+  const val=full?'✓':count?count+'/'+due:'·';
+  const div=document.createElement('div');div.className='day'+(todayFlag?' today':'')+(full?' full':'')+(count&&!full?' partial':'');
+  div.innerHTML=`${label}<b>${val}</b>`;w.appendChild(div);
+ });
+}
+document.getElementById('candyPlus').onclick=()=>{log();dayData().candy++;save();render()};
+document.getElementById('candyMinus').onclick=()=>{if(dayData().candy>0){log();dayData().candy--;save();render()}};
+document.getElementById('undo').onclick=()=>{if(db.undo.length){db.days=JSON.parse(db.undo.pop());save();render()}};
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
