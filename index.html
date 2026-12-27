@@ -50,6 +50,125 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0 13px}
 .footer{color:var(--muted);font-size:11px;text-align:center}
 @media(min-width:620px){main{padding-top:28px}.card{padding:22px}.counter{min-height:320px}.jar{width:170px;height:170px}}
 @media(max-width:370px){.grid{grid-template-columns:1fr}.counter{min-height:230px}.jar{height:120px;width:120px}.buddy-main{grid-template-columns:110px 1fr}}
+ 
+/* Eichhörnchen-Grundfigur */
+.squirrel {
+  overflow: visible;
+  background: #0b100d;
+  border: 3px solid #3DF5B0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.squirrel-art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tail {
+  transform-origin: 150px 140px;
+  animation: tailMove 2s ease-in-out infinite;
+}
+
+@keyframes tailMove {
+  0%,100% { transform: rotate(-4deg); }
+  50% { transform: rotate(7deg); }
+}
+
+.ears { transform-origin: 110px 90px; }
+.arms { transform-origin: 110px 160px; }
+.head { transform-origin: 110px 130px; }
+
+.closed-eyes,
+.mouth-angry,
+.sweat,
+.thermometer,
+.stars {
+  display: none;
+}
+
+/* TOPFIT */
+.squirrel.topfit .arms {
+  animation: armsUp 1.5s ease-in-out infinite;
+}
+.squirrel.topfit {
+  animation: happyJump 1.8s ease-in-out infinite;
+}
+.squirrel.topfit .stars { display: block; }
+
+@keyframes armsUp {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-17px) rotate(-12deg); }
+}
+@keyframes happyJump {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* GUT DRAUF */
+.squirrel.good .blush { opacity: 1; }
+.squirrel.good .tail {
+  animation-duration: 1.4s;
+}
+
+/* SCHLAPP */
+.squirrel.tired .head {
+  animation: sleepyHead 3s ease-in-out infinite;
+}
+.squirrel.tired .eyes .eye { display: none; }
+.squirrel.tired .closed-eyes { display: block; }
+.squirrel.tired .sweat { display: block; }
+.squirrel.tired .arms { opacity: .6; }
+
+@keyframes sleepyHead {
+  0%,100% { transform: rotate(0); }
+  50% { transform: rotate(9deg) translateY(4px); }
+}
+
+/* WÜTEND */
+.squirrel.angry .mouth-happy { display: none; }
+.squirrel.angry .mouth-angry { display: block; }
+.squirrel.angry .head {
+  animation: angryShake .3s ease-in-out infinite;
+}
+.squirrel.angry .arms {
+  transform: translateY(8px) scale(.9);
+}
+.squirrel.angry .blush { opacity: 0; }
+
+@keyframes angryShake {
+  0%,100% { transform: rotate(0); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+/* KRANK */
+.squirrel.sick .head {
+  animation: sickHead 3s ease-in-out infinite;
+}
+.squirrel.sick .eyes .eye { display: none; }
+.squirrel.sick .closed-eyes { display: block; }
+.squirrel.sick .sweat { display: block; }
+.squirrel.sick .thermometer { display: block; }
+.squirrel.sick .arms { opacity: .35; }
+.squirrel.sick .tail {
+  animation: none;
+  transform: rotate(-15deg);
+}
+
+@keyframes sickHead {
+  0%,100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+/* Barrierefreiheit */
+@media (prefers-reduced-motion: reduce) {
+  .squirrel, .squirrel * {
+    animation: none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -71,7 +190,110 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0 13px}
 </section>
 <section class="card buddy-card">
  <div class="buddy-main">
-  <div class="squirrel" id="squirrel"><span id="squirrelFace">🐿️</span><span class="moodmark" id="moodmark">✦</span></div>
+  
+<div class="squirrel" id="squirrel">
+  <svg class="squirrel-art" viewBox="0 0 240 240"
+       xmlns="http://www.w3.org/2000/svg">
+
+    <!-- Buschiger Schwanz -->
+    <g class="tail">
+      <path d="M142 157 C210 145 225 65 183 42
+        C160 27 136 52 151 72
+        C166 88 177 66 164 62
+        C205 100 170 133 133 127Z"
+        fill="#C77B42" stroke="#754126" stroke-width="5"/>
+      <path d="M158 119 C184 105 191 80 178 65"
+        fill="none" stroke="#E9A76B" stroke-width="10"
+        stroke-linecap="round"/>
+    </g>
+
+    <!-- Ohren -->
+    <g class="ears">
+      <path d="M67 83 L60 35 Q81 42 91 77Z"
+        fill="#C77B42" stroke="#754126" stroke-width="4"/>
+      <path d="M143 78 L163 34 Q174 58 157 91Z"
+        fill="#C77B42" stroke="#754126" stroke-width="4"/>
+      <path d="M68 67 L65 48 L81 70Z" fill="#F2B1A0"/>
+      <path d="M149 72 L160 48 L158 76Z" fill="#F2B1A0"/>
+    </g>
+
+    <!-- Körper -->
+    <ellipse cx="112" cy="170" rx="48" ry="47"
+      fill="#C77B42" stroke="#754126" stroke-width="5"/>
+
+    <!-- Bauch -->
+    <ellipse cx="113" cy="177" rx="29" ry="34"
+      fill="#F4D6AC"/>
+
+    <!-- Arme -->
+    <g class="arms">
+      <path d="M73 144 Q42 155 52 181"
+        fill="none" stroke="#C77B42" stroke-width="17"
+        stroke-linecap="round"/>
+      <path d="M151 144 Q183 155 171 181"
+        fill="none" stroke="#C77B42" stroke-width="17"
+        stroke-linecap="round"/>
+      <circle cx="52" cy="182" r="10" fill="#F4D6AC"/>
+      <circle cx="171" cy="182" r="10" fill="#F4D6AC"/>
+    </g>
+
+    <!-- Kopf -->
+    <ellipse class="head" cx="111" cy="102" rx="60" ry="57"
+      fill="#D99050" stroke="#754126" stroke-width="5"/>
+
+    <!-- Gesicht -->
+    <ellipse cx="112" cy="123" rx="37" ry="27"
+      fill="#F4D6AC"/>
+
+    <!-- Augen -->
+    <g class="eyes">
+      <ellipse class="eye" cx="91" cy="99" rx="5" ry="7" fill="#302016"/>
+      <ellipse class="eye" cx="132" cy="99" rx="5" ry="7" fill="#302016"/>
+      <path class="closed-eyes" d="M82 102 Q91 109 100 102 M123 102 Q132 109 141 102"
+        fill="none" stroke="#754126" stroke-width="4"
+        stroke-linecap="round"/>
+    </g>
+
+    <!-- Nase -->
+    <path d="M105 115 Q112 108 119 115 Q112 124 105 115"
+      fill="#754126"/>
+
+    <!-- Mund -->
+    <path class="mouth-happy"
+      d="M99 130 Q112 145 125 130"
+      fill="none" stroke="#754126" stroke-width="3"
+      stroke-linecap="round"/>
+    <path class="mouth-angry"
+      d="M99 137 Q112 127 125 137"
+      fill="none" stroke="#754126" stroke-width="3"
+      stroke-linecap="round"/>
+
+    <!-- Wangen -->
+    <g class="blush">
+      <ellipse cx="76" cy="120" rx="9" ry="5" fill="#E99591"/>
+      <ellipse cx="147" cy="120" rx="9" ry="5" fill="#E99591"/>
+    </g>
+
+    <!-- Schweißtropfen -->
+    <path class="sweat" d="M181 86 Q167 107 181 111 Q195 107 181 86Z"
+      fill="#3DF5B0"/>
+
+    <!-- Krank: Thermometer -->
+    <g class="thermometer">
+      <rect x="174" y="126" width="9" height="32" rx="5"
+        fill="#F2F2F2" stroke="#777" stroke-width="2"/>
+      <circle cx="178.5" cy="159" r="8" fill="#D75D5D"/>
+      <path d="M178 135 V155" stroke="#D75D5D" stroke-width="4"/>
+    </g>
+
+    <!-- Topfit: Sterne -->
+    <g class="stars" fill="#3DF5B0">
+      <path d="M36 58 L41 70 L53 75 L41 80 L36 92 L31 80 L19 75 L31 70Z"/>
+      <path d="M190 22 L194 32 L204 36 L194 40 L190 50 L186 40 L176 36 L186 32Z"/>
+      <path d="M202 105 L205 112 L212 115 L205 118 L202 125 L199 118 L192 115 L199 112Z"/>
+    </g>
+  </svg>
+</div>
   <div><div class="buddy-label">Dein Buddy ist</div><div class="buddy-state" id="buddyState">Gut drauf</div><div class="bar"><span id="energyFill"></span></div><div class="energy" id="energyText">Energie 60 %</div><div class="small" id="buddyHint">Weiter so – dein Buddy freut sich!</div></div>
  </div>
  <hr><div class="week" id="week"></div>
@@ -104,15 +326,66 @@ function calcEnergy(k){
  }
  return e;
 }
-function buddy(k){
- const d=dayData(k),energy=calcEnergy(k),c=d.candy;
- if(c>10)return {state:'Krank',face:'🤒',mark:'🩹',hint:'Dein Buddy braucht heute eine Pause.'};
- if(c===10)return {state:'Wütend',face:'😠',mark:'💢',hint:'Dein Buddy ist verärgert.'};
- if(c>=5)return {state:'Schlapp',face:'😴',mark:'💧',hint:'Dein Buddy ist müde. Morgen ist ein neuer Tag.'};
- if(energy>=90)return {state:'Topfit',face:'🐿️',mark:'✦',hint:'Strahlend! Dein Buddy ist voller Energie.'};
- if(energy>=55)return {state:'Gut drauf',face:'🐿️',mark:'♡',hint:'Weiter so – dein Buddy freut sich!'};
- if(energy>=25)return {state:'Schlapp',face:'😴',mark:'💧',hint:'Dein Buddy braucht neue Energie.'};
- return {state:'Krank',face:'🤒',mark:'🩹',hint:'Dein Buddy braucht dringend Erholung.'};
+
+function buddy(k) {
+  const d = dayData(k);
+  const energy = calcEnergy(k);
+  const candy = d.candy;
+
+  // Süßigkeiten haben Vorrang vor der Energie
+  if (candy > 10) {
+    return {
+      state: "Krank",
+      css: "sick",
+      hint: "Dein Buddy braucht dringend Erholung."
+    };
+  }
+
+  if (candy === 10) {
+    return {
+      state: "Wütend",
+      css: "angry",
+      hint: "Dein Buddy ist ziemlich verärgert!"
+    };
+  }
+
+  if (candy >= 5) {
+    return {
+      state: "Schlapp",
+      css: "tired",
+      hint: "Dein Buddy ist müde."
+    };
+  }
+
+  if (energy >= 90) {
+    return {
+      state: "Topfit",
+      css: "topfit",
+      hint: "Dein Buddy ist voller Energie!"
+    };
+  }
+
+  if (energy >= 55) {
+    return {
+      state: "Gut drauf",
+      css: "good",
+      hint: "Dein Buddy freut sich!"
+    };
+  }
+
+  if (energy >= 25) {
+    return {
+      state: "Schlapp",
+      css: "tired",
+      hint: "Dein Buddy braucht neue Energie."
+    };
+  }
+
+  return {
+    state: "Krank",
+    css: "sick",
+    hint: "Dein Buddy braucht dringend Erholung."
+  };
 }
 function render(){
  const k=today(),d=dayData(k),dt=dateObj(k),n=dayOfYear(dt);
@@ -138,9 +411,22 @@ function render(){
   }
   wrap.appendChild(el);
  });
- const b=buddy(k);document.getElementById('squirrelFace').textContent=b.face;document.getElementById('moodmark').textContent=b.mark;
- document.getElementById('buddyState').textContent=b.state;const e=calcEnergy(k);
- document.getElementById('energyFill').style.width=e+'%';document.getElementById('energyText').textContent='Energie '+e+' %';document.getElementById('buddyHint').textContent=b.hint;
+ const b = buddy(k);
+
+const squirrel = document.getElementById('squirrel');
+
+squirrel.classList.remove(
+  'topfit',
+  'good',
+  'tired',
+  'angry',
+  'sick'
+);
+
+squirrel.classList.add(b.css);
+
+document.getElementById('buddyState').textContent = b.state;
+document.getElementById('buddyHint').textContent = b.hint;
  const w=document.getElementById('week');w.innerHTML='';
  const monday=new Date(dt);monday.setDate(dt.getDate()-((dt.getDay()+6)%7));
  ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach((label,i)=>{
